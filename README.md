@@ -106,4 +106,4 @@ npm pack --workspaces --dry-run        # validate the publishable tarballs
 
 CI (`.github/workflows/ci.yml`) runs five blocking jobs on every push and pull
 request: `lint` (eslint), `format` (`prettier --check`), the `test` + build
-matrix (Node 18/20/22), a `npm pack` dry-run, and a build of the showcase.
+matrix (Node 22/24), a `npm pack` dry-run, and a build of the showcase.
