@@ -1,0 +1,73 @@
+version: 2
+
+# Without this, updates and security fixes arrive only when somebody looks for them.
+updates:
+    # The workspaces: the root lockfile covers all the packages.
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          # The plugin requires a parser at least as new as itself.
+          typescript-eslint:
+              applies-to: version-updates
+              patterns:
+                  - '@typescript-eslint/eslint-plugin'
+                  - '@typescript-eslint/parser'
+          # Without majors: one that cannot go in yet would hold back the rest.
+          dev-dependencies:
+              applies-to: version-updates
+              dependency-type: development
+              patterns:
+                  - '*'
+              update-types:
+                  - minor
+                  - patch
+          security:
+              applies-to: security-updates
+              patterns:
+                  - '*'
+              update-types:
+                  - minor
+                  - patch
+      ignore:
+          # typescript-eslint requires typescript <6.1.0, so with TypeScript 7 `npm ci`
+          # fails with ERESOLVE. Remove this entry when that range accepts it:
+          #   npm view @typescript-eslint/parser peerDependencies.typescript
+          - dependency-name: typescript
+            versions:
+                - '>=6.1.0'
+
+    # The gallery is not a workspace: it has its own package.json. CI does not build it,
+    # so build it by hand before merging one of these.
+    - package-ecosystem: npm
+      directory: /showcase
+      schedule:
+          interval: weekly
+      groups:
+          showcase:
+              applies-to: version-updates
+              patterns:
+                  - '*'
+              update-types:
+                  - minor
+                  - patch
+          security:
+              applies-to: security-updates
+              patterns:
+                  - '*'
+              update-types:
+                  - minor
+                  - patch
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          github-actions:
+              patterns:
+                  - '*'
+              # This one publishes to npm and no pull request runs it, so it comes alone.
+              exclude-patterns:
+                  - changesets/action
