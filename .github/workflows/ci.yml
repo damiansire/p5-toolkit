@@ -67,3 +67,22 @@ jobs:
             # without publishing. Catches a broken `files` allowlist or exports map
             # before it reaches the registry.
             - run: npm pack --workspaces --dry-run
+
+    showcase:
+        name: showcase (vite build)
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: showcase
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  # Same version as pages.yml, which deploys this build.
+                  node-version: 20
+                  cache: npm
+                  cache-dependency-path: showcase/package-lock.json
+            # Not a workspace: it installs from its own lockfile and bundles the
+            # packages from source.
+            - run: npm ci
+            - run: npm run build
