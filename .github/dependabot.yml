@@ -38,8 +38,8 @@ updates:
             versions:
                 - '>=6.1.0'
 
-    # The gallery is not a workspace: it has its own package.json. CI does not build it,
-    # so build it by hand before merging one of these.
+    # The gallery is not a workspace: it has its own package.json and lockfile. CI builds
+    # it but does not look at it, so open the page before merging a major.
     - package-ecosystem: npm
       directory: /showcase
       schedule:

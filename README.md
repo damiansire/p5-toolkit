@@ -104,6 +104,6 @@ npm test --workspaces --if-present     # run every package's tests
 npm pack --workspaces --dry-run        # validate the publishable tarballs
 ```
 
-CI (`.github/workflows/ci.yml`) runs four blocking jobs on every push and pull
+CI (`.github/workflows/ci.yml`) runs five blocking jobs on every push and pull
 request: `lint` (eslint), `format` (`prettier --check`), the `test` + build
-matrix (Node 18/20/22), and a `npm pack` dry-run.
+matrix (Node 18/20/22), a `npm pack` dry-run, and a build of the showcase.
