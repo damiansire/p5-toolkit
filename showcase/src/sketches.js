@@ -7,6 +7,7 @@ import { randomGrid, step, drawGrid } from 'game-of-life-p5js';
 import { generate, drawLSystem, PRESETS } from 'l-system-p5js';
 
 const INK = [11, 16, 32];
+const PAPER = [231, 236, 245];
 
 /**
  * One entry per package. `build(p, size)` wires a p5 instance-mode sketch using
@@ -180,13 +181,14 @@ export const SKETCHES = [
         build(p, { w, h }) {
             p.setup = () => {
                 p.createCanvas(w, h);
-                p.background(...INK);
+                // drawAxis writes its labels in black, so this sketch needs a light
+                // background, like the one in the package README.
+                p.background(...PAPER);
                 // drawAxis draws X from (0,0)->(width,0) and Y from (0,0)->(0,height):
                 // origin at the corner, positive quadrant (as in the package README). A
                 // small margin lifts the axes off the canvas edge so the ticks read.
                 p.translate(10, 10);
-                p.stroke(159, 176, 212);
-                p.fill(159, 176, 212);
+                p.stroke(70, 90, 140);
                 drawAxis(p);
             };
         },
